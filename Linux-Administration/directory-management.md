@@ -141,3 +141,7 @@ rm -r company
 **Explanation:** Recursively removes the directory and its contents.
 
 **Warning:** Be careful. This permanently deletes the specified directory and its contents.
+
+```bash
+mkdir -p company/dev/{frnd,backend} company/prod comapny/qa
+```
