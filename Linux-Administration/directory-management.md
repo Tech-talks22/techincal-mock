@@ -143,5 +143,5 @@ rm -r company
 **Warning:** Be careful. This permanently deletes the specified directory and its contents.
 
 ```bash
-mkdir -p company/dev/{frnd,backend} company/prod comapny/qa
+mkdir -p company/dev/{frontend,backend} company/prod company/qa
 ```
