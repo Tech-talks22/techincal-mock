@@ -151,8 +151,6 @@ mkdir -p company/dev/{frontend,backend} company/prod company/qa
 
   **1. Directory creation methods**
   **No.	Type	Command**
-
-|---|---:|---:|---:|
 | 1	| Single directory	| mkdir devops |
 | 2	| Multiple directories | mkdir dev test prod |
 | 3	| Parent directory |	mkdir -p company |
