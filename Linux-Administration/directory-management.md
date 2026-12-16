@@ -146,16 +146,15 @@ rm -r company
 mkdir -p company/dev/{frontend,backend} company/prod company/qa
 ```
 
+**Linux Directory Creation – Types & Commands**
+**Linux lo directories create cheyadaniki mainly ee methods use chestham.**
 
-# Linux Directory Creation – Types & Commands
-# Linux lo directories create cheyadaniki mainly ee methods use chestham.
-
-# 1. Directory creation methods
-# No.	Type	Command
+  **1. Directory creation methods**
+  **No.	Type	Command**
 
 ```bash
-1	Single directory	mkdir devops
-2	Multiple directories	mkdir dev test prod
+1	| Single directory	| mkdir devops |
+2	| Multiple directories |	mkdir dev test prod |
 3	Parent directory	mkdir -p company
 4	Nested directories	mkdir -p company/dev/backup
 5	Brace expansion	mkdir -p project/{dev,qa,prod}
