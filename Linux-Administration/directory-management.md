@@ -147,10 +147,13 @@ mkdir -p company/dev/{frontend,backend} company/prod company/qa
 ```
 
 
-#Linux Directory Creation – Types & Commands
-#Linux lo directories create cheyadaniki mainly ee methods use chestham.
-1. Directory creation methods
-No.	Type	Command
+# Linux Directory Creation – Types & Commands
+# Linux lo directories create cheyadaniki mainly ee methods use chestham.
+
+# 1. Directory creation methods
+# No.	Type	Command
+
+```bash
 1	Single directory	mkdir devops
 2	Multiple directories	mkdir dev test prod
 3	Parent directory	mkdir -p company
@@ -163,6 +166,7 @@ No.	Type	Command
 10	Hidden directory	mkdir .secret
 11	Absolute path	mkdir /tmp/testing
 12	Relative path	mkdir backup
+```
 2. Different directory structures to practice
 Task 1 – Basic directories
 mkdir dev
