@@ -152,20 +152,20 @@ mkdir -p company/dev/{frontend,backend} company/prod company/qa
   **1. Directory creation methods**
   **No.	Type	Command**
 
-```bash
-1	| Single directory	| mkdir devops |
-2	| Multiple directories |	mkdir dev test prod |
-3	Parent directory	mkdir -p company
-4	Nested directories	mkdir -p company/dev/backup
-5	Brace expansion	mkdir -p project/{dev,qa,prod}
-6	Nested brace expansion	mkdir -p project/{dev,qa,prod}/{logs,config,backup}
-7	Numbered directories	mkdir project{1..10}
-8	Alphabetical directories	mkdir folder_{a..e}
-9	Directories with spaces	"mkdir ""my project"""
-10	Hidden directory	mkdir .secret
-11	Absolute path	mkdir /tmp/testing
-12	Relative path	mkdir backup
-```
+|---|---:|---:|---:|
+| 1	| Single directory	| mkdir devops |
+| 2	| Multiple directories | mkdir dev test prod |
+| 3	| Parent directory |	mkdir -p company |
+| 4 |	Nested directories |	mkdir -p company/dev/backup |
+| 5	| Brace expansion	|mkdir -p project/{dev,qa,prod} |
+| 6	| Nested brace expansion |	mkdir -p project/{dev,qa,prod}/{logs,config,backup} |
+| 7	| Numbered directories	|mkdir project{1..10} |
+| 8 | Alphabetical directories |	mkdir folder_{a..e} |
+| 9 |	Directories with spaces	|"mkdir ""my project""" |
+| 10 |	Hidden directory	| mkdir .secret |
+| 11 |	Absolute path	| mkdir /tmp/testing |
+| 12 |	Relative path	| mkdir backup |
+
 2. Different directory structures to practice
 Task 1 – Basic directories
 mkdir dev
