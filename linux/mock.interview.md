@@ -559,3 +559,840 @@ crontab -e
 - [ ] Cron Jobs
 
 **Goal: Become confident executing Linux commands in real-time production troubleshooting scenarios.**
+
+
+
+# 🐧 Linux Administration – 100 Important Interview Questions & Answers
+## Questions 51–150 | DevOps Engineer | 5 Years Experience
+
+![Linux](https://img.shields.io/badge/Linux-Advanced-FCC624?style=for-the-badge&logo=linux&logoColor=black)
+![DevOps](https://img.shields.io/badge/DevOps-Production-blue?style=for-the-badge)
+![Questions](https://img.shields.io/badge/Questions-100-success?style=for-the-badge)
+
+---
+
+# 1. Process Management & Troubleshooting
+
+### Q51. How do you find the PID of a running application?
+
+```bash
+pgrep -a nginx
+```
+**Explanation:** Displays matching process IDs and command lines.
+
+### Q52. How do you find which process is consuming the most CPU?
+
+```bash
+ps aux --sort=-%cpu | head -10
+```
+**Explanation:** Displays the top 10 CPU-consuming processes.
+
+### Q53. How do you find which process is consuming the most memory?
+
+```bash
+ps aux --sort=-%mem | head -10
+```
+**Explanation:** Sorts processes by memory utilization.
+
+### Q54. How do you kill a process using its name?
+
+```bash
+pkill nginx
+```
+**Explanation:** Sends SIGTERM to matching processes.
+
+### Q55. How do you check how long a server has been running?
+
+```bash
+uptime
+```
+**Explanation:** Displays uptime, logged-in users and load averages.
+
+### Q56. How do you check system load average?
+
+```bash
+uptime
+```
+**Explanation:** Displays 1-minute, 5-minute and 15-minute load averages.
+
+### Q57. How do you check all processes belonging to a particular user?
+
+```bash
+ps -u developer1
+```
+**Explanation:** Displays processes owned by developer1.
+
+### Q58. How do you run a command in the background?
+
+```bash
+./backup.sh &
+```
+**Explanation:** Runs the script in the background.
+
+### Q59. How do you check background jobs in the current shell?
+
+```bash
+jobs -l
+```
+**Explanation:** Lists background and stopped jobs started from the current shell.
+
+### Q60. How do you change the priority of a running process?
+
+```bash
+renice 10 -p 1234
+```
+**Explanation:** Changes the scheduling priority of PID 1234. Higher nice values mean lower scheduling priority.
+
+---
+
+# 2. Memory & System Performance
+
+### Q61. How do you check RAM and swap memory usage?
+
+```bash
+free -h
+```
+**Explanation:** Displays total, used and available memory and swap.
+
+### Q62. How do you check detailed memory information?
+
+```bash
+cat /proc/meminfo
+```
+**Explanation:** Displays detailed kernel memory statistics.
+
+### Q63. How do you check CPU information?
+
+```bash
+lscpu
+```
+**Explanation:** Displays CPU architecture, cores, threads and other information.
+
+### Q64. How do you check the number of CPU cores?
+
+```bash
+nproc
+```
+**Explanation:** Displays the number of processing units available to the current process.
+
+### Q65. How do you monitor disk I/O performance?
+
+```bash
+iostat -xz 1
+```
+**Explanation:** Displays extended disk I/O statistics every second. Requires the sysstat package.
+
+### Q66. How do you check system resource usage interactively?
+
+```bash
+htop
+```
+**Explanation:** Provides an interactive process and resource monitoring interface. Install htop if unavailable.
+
+### Q67. How do you check system boot time?
+
+```bash
+uptime -s
+```
+**Explanation:** Displays the system boot time.
+
+### Q68. How do you check kernel messages related to hardware or drivers?
+
+```bash
+dmesg -T
+```
+**Explanation:** Displays kernel ring buffer messages with readable timestamps.
+
+### Q69. How do you check whether the system has OOM killer events?
+
+```bash
+journalctl -k | grep -i "out of memory"
+```
+**Explanation:** Searches kernel journal messages for out-of-memory events.
+
+### Q70. How do you check disk I/O and CPU statistics over time?
+
+```bash
+vmstat 1
+```
+**Explanation:** Displays memory, CPU, processes and I/O statistics every second.
+
+---
+
+# 3. Advanced Disk & Storage Management
+
+### Q71. How do you identify large directories consuming disk space?
+
+```bash
+du -ah /var | sort -rh | head -20
+```
+**Explanation:** Finds the largest files and directories under /var.
+
+### Q72. How do you find files larger than 1 GB?
+
+```bash
+find / -type f -size +1G 2>/dev/null
+```
+**Explanation:** Searches for files larger than 1 GB.
+
+### Q73. How do you find files modified within the last 24 hours?
+
+```bash
+find /var/log -type f -mtime -1
+```
+**Explanation:** Finds files modified within approximately the last 24 hours.
+
+### Q74. How do you check mounted filesystems?
+
+```bash
+findmnt
+```
+**Explanation:** Displays mounted filesystems and their mount relationships.
+
+### Q75. How do you mount a filesystem manually?
+
+```bash
+mount /dev/sdb1 /mnt/data
+```
+**Explanation:** Mounts the partition at /mnt/data. The directory must exist and the filesystem must be supported.
+
+### Q76. How do you unmount a filesystem?
+
+```bash
+umount /mnt/data
+```
+**Explanation:** Unmounts the filesystem.
+
+### Q77. How do you check LVM physical volumes?
+
+```bash
+pvs
+```
+**Explanation:** Displays available LVM physical volumes.
+
+### Q78. How do you check LVM volume groups?
+
+```bash
+vgs
+```
+**Explanation:** Displays volume groups and available space.
+
+### Q79. How do you check LVM logical volumes?
+
+```bash
+lvs
+```
+**Explanation:** Displays logical volumes and their sizes.
+
+### Q80. How do you check whether a disk has filesystem errors?
+
+```bash
+dmesg -T | grep -iE "I/O error|filesystem error|ext4-fs error"
+```
+**Explanation:** Searches kernel messages for common storage and filesystem errors.
+
+**Note:** Filesystem repair tools such as fsck generally require the filesystem to be unmounted. Follow the correct recovery procedure.
+
+---
+
+# 4. Advanced Users & Groups Management
+
+### Q81. How do you lock a Linux user account?
+
+```bash
+usermod -L developer1
+```
+**Explanation:** Locks the user's password authentication.
+
+### Q82. How do you unlock a Linux user account?
+
+```bash
+usermod -U developer1
+```
+**Explanation:** Unlocks the user's password authentication.
+
+### Q83. How do you check password expiration information?
+
+```bash
+chage -l developer1
+```
+**Explanation:** Displays password aging and expiration information.
+
+### Q84. How do you set password expiration to 90 days?
+
+```bash
+chage -M 90 developer1
+```
+**Explanation:** Sets the maximum password age to 90 days.
+
+### Q85. How do you check failed login attempts?
+
+```bash
+lastb
+```
+**Explanation:** Displays failed login attempts from the btmp database. Requires suitable permissions and logging configuration.
+
+### Q86. How do you check the last login of users?
+
+```bash
+lastlog
+```
+**Explanation:** Displays the most recent login information for users.
+
+### Q87. How do you check currently logged-in users?
+
+```bash
+who
+```
+**Explanation:** Displays users currently logged into the system.
+
+### Q88. How do you check all groups on a Linux server?
+
+```bash
+getent group
+```
+**Explanation:** Displays group information from configured NSS sources.
+
+### Q89. How do you remove a user from a supplementary group?
+
+```bash
+gpasswd -d developer1 devops
+```
+**Explanation:** Removes developer1 from the devops group.
+
+### Q90. How do you delete a user and their home directory?
+
+```bash
+userdel -r developer1
+```
+**Explanation:** Deletes the user account and its home directory and mail spool. Verify ownership and backups first.
+
+---
+
+# 5. Advanced File Permissions & ACL
+
+### Q91. How do you give a user read and write access using ACL?
+
+```bash
+setfacl -m u:developer1:rw file.txt
+```
+**Explanation:** Adds read and write permissions for developer1.
+
+### Q92. How do you check ACL permissions?
+
+```bash
+getfacl file.txt
+```
+**Explanation:** Displays access control list entries.
+
+### Q93. How do you remove ACL permissions for a user?
+
+```bash
+setfacl -x u:developer1 file.txt
+```
+**Explanation:** Removes the specified user's ACL entry.
+
+### Q94. How do you set default ACL permissions for a directory?
+
+```bash
+setfacl -m d:u:developer1:rwx /project
+```
+**Explanation:** Sets a default ACL entry for new items created under the directory.
+
+### Q95. How do you set the SGID permission on a shared directory?
+
+```bash
+chmod 2775 /shared
+```
+**Explanation:** New files and directories normally inherit the parent directory's group.
+
+### Q96. How do you set the sticky bit on a shared directory?
+
+```bash
+chmod 1777 /shared
+```
+**Explanation:** Users generally cannot delete or rename other users' files in that directory unless they own the file or have appropriate privileges.
+
+### Q97. How do you check special file permissions?
+
+```bash
+ls -l
+```
+**Explanation:** Displays SUID, SGID and sticky-bit indicators in the permission string.
+
+### Q98. How do you recursively change directory ownership?
+
+```bash
+chown -R developer1:devops /project
+```
+**Explanation:** Changes ownership recursively. Verify the target path before executing.
+
+### Q99. How do you find files with SUID permission?
+
+```bash
+find / -type f -perm -4000 2>/dev/null
+```
+**Explanation:** Finds files with the SUID permission bit set.
+
+### Q100. How do you find files with SGID permission?
+
+```bash
+find / -type f -perm -2000 2>/dev/null
+```
+**Explanation:** Finds files with the SGID permission bit set.
+
+---
+
+# 6. Networking & DNS Troubleshooting
+
+### Q101. How do you check the routing table?
+
+```bash
+ip route
+```
+**Explanation:** Displays configured network routes.
+
+### Q102. How do you check DNS server configuration?
+
+```bash
+cat /etc/resolv.conf
+```
+**Explanation:** Displays resolver configuration. Some systems manage this file dynamically.
+
+### Q103. How do you trace the network path to a remote server?
+
+```bash
+traceroute google.com
+```
+**Explanation:** Displays the network hops toward the destination. Install traceroute if necessary.
+
+### Q104. How do you check connectivity to a specific TCP port?
+
+```bash
+nc -zv google.com 443
+```
+**Explanation:** Tests TCP connectivity to port 443.
+
+### Q105. How do you check HTTP response headers?
+
+```bash
+curl -I https://example.com
+```
+**Explanation:** Displays HTTP response headers.
+
+### Q106. How do you check whether an API endpoint is responding?
+
+```bash
+curl -i https://example.com/api/health
+```
+**Explanation:** Displays response headers and body.
+
+### Q107. How do you check the HTTP response status code only?
+
+```bash
+curl -s -o /dev/null -w "%{http_code}\n" https://example.com
+```
+**Explanation:** Displays the HTTP status code.
+
+### Q108. How do you check which process is listening on port 8080?
+
+```bash
+sudo ss -ltnp 'sport = :8080'
+```
+**Explanation:** Displays the TCP listener and associated process information when permissions allow.
+
+### Q109. How do you check network statistics?
+
+```bash
+ip -s link
+```
+**Explanation:** Displays interface packet and error statistics.
+
+### Q110. How do you check the hostname of a Linux server?
+
+```bash
+hostnamectl
+```
+**Explanation:** Displays hostname and system identification information.
+
+---
+
+# 7. Systemd & Service Troubleshooting
+
+### Q111. How do you list all active services?
+
+```bash
+systemctl list-units --type=service --state=running
+```
+**Explanation:** Lists currently running service units.
+
+### Q112. How do you list failed services?
+
+```bash
+systemctl --failed
+```
+**Explanation:** Displays failed systemd units.
+
+### Q113. How do you restart a failed service?
+
+```bash
+systemctl restart nginx
+```
+**Explanation:** Attempts to restart Nginx.
+
+### Q114. How do you reload systemd configuration after editing a unit file?
+
+```bash
+systemctl daemon-reload
+```
+**Explanation:** Reloads systemd unit definitions.
+
+### Q115. How do you check whether a service is enabled at boot?
+
+```bash
+systemctl is-enabled nginx
+```
+**Explanation:** Checks the service's enablement state.
+
+### Q116. How do you check service logs from the last 30 minutes?
+
+```bash
+journalctl -u nginx --since "30 minutes ago"
+```
+**Explanation:** Displays recent Nginx service logs.
+
+### Q117. How do you follow service logs continuously?
+
+```bash
+journalctl -u nginx -f
+```
+**Explanation:** Continuously follows new service log entries.
+
+### Q118. How do you check the system boot journal?
+
+```bash
+journalctl -b
+```
+**Explanation:** Displays logs from the current boot.
+
+### Q119. How do you check the previous boot logs?
+
+```bash
+journalctl -b -1
+```
+**Explanation:** Displays logs from the previous boot, if retained.
+
+### Q120. How do you prevent a service from being started manually or automatically?
+
+```bash
+systemctl mask nginx
+```
+**Explanation:** Masks the service by linking its unit to /dev/null. Use carefully.
+
+---
+
+# 8. Log Management & Troubleshooting
+
+### Q121. How do you search for multiple error keywords in a log?
+
+```bash
+grep -Ei "error|failed|critical" application.log
+```
+**Explanation:** Searches case-insensitively for any matching keyword.
+
+### Q122. How do you display the last 100 lines containing ERROR?
+
+```bash
+grep "ERROR" application.log | tail -100
+```
+**Explanation:** Displays the latest 100 matching lines.
+
+### Q123. How do you search for a keyword across multiple log files?
+
+```bash
+grep -rni "ERROR" /var/log/
+```
+**Explanation:** Recursively searches log files and displays line numbers.
+
+### Q124. How do you count how many times ERROR appears?
+
+```bash
+grep -c "ERROR" application.log
+```
+**Explanation:** Counts matching lines, not necessarily individual occurrences.
+
+### Q125. How do you display logs between two timestamps?
+
+```bash
+journalctl --since "2026-12-29 10:00:00" --until "2026-12-29 11:00:00"
+```
+**Explanation:** Filters journal entries by time.
+
+### Q126. How do you check whether a log file is growing continuously?
+
+```bash
+watch -n 5 'ls -lh /var/log/application.log'
+```
+**Explanation:** Refreshes the file-size information every five seconds.
+
+### Q127. How do you check the disk usage of the log directory?
+
+```bash
+du -sh /var/log
+```
+**Explanation:** Displays the total size of /var/log.
+
+### Q128. How do you identify deleted files still consuming disk space?
+
+```bash
+sudo lsof +L1
+```
+**Explanation:** Finds open files with link count less than one. Their space may remain allocated until the process closes them.
+
+### Q129. How do you check kernel errors?
+
+```bash
+journalctl -k -p err
+```
+**Explanation:** Displays kernel messages at error priority or higher.
+
+### Q130. How do you check authentication logs on Ubuntu?
+
+```bash
+sudo tail -f /var/log/auth.log
+```
+**Explanation:** Follows authentication-related log entries. Availability depends on logging configuration.
+
+---
+
+# 9. Archive, Backup & File Transfer
+
+### Q131. How do you create a backup of a directory?
+
+```bash
+tar -czvf project-backup.tar.gz /project
+```
+**Explanation:** Creates a gzip-compressed tar archive.
+
+### Q132. How do you extract an archive into a specific directory?
+
+```bash
+tar -xzvf backup.tar.gz -C /backup
+```
+**Explanation:** Extracts the archive into /backup.
+
+### Q133. How do you list the contents of a tar archive without extracting it?
+
+```bash
+tar -tzvf backup.tar.gz
+```
+**Explanation:** Displays archive contents.
+
+### Q134. How do you synchronize files between two directories?
+
+```bash
+rsync -av /project/ /backup/project/
+```
+**Explanation:** Synchronizes directory contents while preserving common file attributes.
+
+### Q135. How do you copy files to a remote Linux server using rsync?
+
+```bash
+rsync -avz /project/ user@192.168.1.10:/backup/project/
+```
+**Explanation:** Transfers files over SSH with compression.
+
+### Q136. How do you copy files from a remote server?
+
+```bash
+scp user@192.168.1.10:/backup/file.tar.gz /tmp/
+```
+**Explanation:** Copies a remote file to the local system.
+
+### Q137. How do you create a compressed ZIP archive?
+
+```bash
+zip -r backup.zip /project
+```
+**Explanation:** Recursively compresses the project directory.
+
+### Q138. How do you extract a ZIP archive?
+
+```bash
+unzip backup.zip -d /backup
+```
+**Explanation:** Extracts the archive into /backup.
+
+---
+
+# 10. Cron & Automation
+
+### Q139. How do you schedule a script to run every five minutes?
+
+```bash
+*/5 * * * * /bin/bash /opt/scripts/backup.sh
+```
+**Explanation:** Executes the script every five minutes.
+
+### Q140. How do you schedule a script to run every Sunday at midnight?
+
+```bash
+0 0 * * 0 /bin/bash /opt/scripts/backup.sh
+```
+**Explanation:** Executes the script every Sunday at midnight.
+
+### Q141. How do you check system-wide cron jobs?
+
+```bash
+ls -l /etc/cron.d/
+```
+**Explanation:** Lists cron configuration files in /etc/cron.d/.
+
+### Q142. How do you check whether the cron service is running?
+
+```bash
+systemctl status cron
+```
+**Explanation:** Checks the cron daemon on Ubuntu/Debian. On RHEL-based systems, the service is usually named crond.
+
+### Q143. How do you redirect cron job output to a log file?
+
+```bash
+0 2 * * * /bin/bash /opt/scripts/backup.sh >> /var/log/backup.log 2>&1
+```
+**Explanation:** Appends standard output and standard error to the backup log.
+
+---
+
+# 11. Shell Scripting & Production Scenarios
+
+### Q144. How do you check whether a file exists in a shell script?
+
+```bash
+if [ -f /opt/app/config.yaml ]; then
+    echo "File exists"
+else
+    echo "File does not exist"
+fi
+```
+**Explanation:** Checks whether the path exists as a regular file.
+
+### Q145. How do you check whether a directory exists?
+
+```bash
+if [ -d /opt/app ]; then
+    echo "Directory exists"
+fi
+```
+**Explanation:** Checks whether the path is a directory.
+
+### Q146. How do you check the exit status of the last command?
+
+```bash
+echo $?
+```
+**Explanation:** Displays the exit status. Zero generally indicates success.
+
+### Q147. How do you stop a shell script when a command fails?
+
+```bash
+set -e
+```
+**Explanation:** Exits the shell script when a simple command fails, subject to Bash's conditional and pipeline rules.
+
+### Q148. How do you display environment variables?
+
+```bash
+printenv
+```
+**Explanation:** Displays exported environment variables.
+
+### Q149. How do you check whether a command exists on the server?
+
+```bash
+command -v docker
+```
+**Explanation:** Checks whether the docker command is available in the current shell environment.
+
+### Q150. How do you monitor a server's disk, memory and CPU usage quickly?
+
+```bash
+df -h
+free -h
+top
+```
+**Explanation:**
+- df -h = Disk usage
+- free -h = Memory usage
+- top = CPU and process monitoring
+
+---
+
+# 🎯 Important Production Troubleshooting Command Combinations
+
+| Production Issue | Commands |
+|---|---|
+| High CPU | `top`, `ps aux --sort=-%cpu` |
+| High Memory | `free -h`, `ps aux --sort=-%mem` |
+| Disk Full | `df -h`, `du -sh` |
+| Inode Full | `df -i` |
+| Service Down | `systemctl status` |
+| Application Errors | `grep`, `tail -f` |
+| Port Not Listening | `ss -tulnp` |
+| API Not Responding | `curl -i` |
+| DNS Failure | `dig`, `nslookup` |
+| SSH Connection Failure | `systemctl status ssh` |
+| Failed Login | `lastb`, authentication logs |
+| Disk I/O Issues | `iostat`, `dmesg` |
+| Deleted Files Using Space | `lsof +L1` |
+| OOM Issues | `journalctl -k` |
+| Failed System Services | `systemctl --failed` |
+
+---
+
+# 🧠 Linux Commands Memory Tricks
+
+| Command | Remember As |
+|---|---|
+| `pgrep` | Process grep |
+| `pkill` | Process kill |
+| `renice` | Change priority |
+| `free` | Free memory |
+| `lscpu` | List CPU |
+| `vmstat` | Virtual memory statistics |
+| `iostat` | I/O statistics |
+| `pvs` | Physical volumes |
+| `vgs` | Volume groups |
+| `lvs` | Logical volumes |
+| `setfacl` | Set ACL |
+| `getfacl` | Get ACL |
+| `chage` | Change aging |
+| `journalctl` | Journal control |
+| `findmnt` | Find mounts |
+| `rsync` | Remote synchronization |
+| `lsof` | List open files |
+| `curl` | Transfer data using URLs |
+| `nc` | Netcat |
+| `crontab` | Cron table |
+
+---
+
+# 🚀 Final Practice Checklist
+
+- [ ] Process Management
+- [ ] Memory & CPU Troubleshooting
+- [ ] Disk & LVM Management
+- [ ] Users & Groups
+- [ ] ACL & Permissions
+- [ ] Networking & DNS
+- [ ] Systemd & Services
+- [ ] Log Management
+- [ ] Backup & Archiving
+- [ ] Cron & Automation
+- [ ] Shell Scripting
+- [ ] Production Troubleshooting
+
+**Total: 100 Questions (51–150)**
+
+**Preparation Goal:** Become confident in Linux Administration, production troubleshooting and real-time DevOps interviews.
+
